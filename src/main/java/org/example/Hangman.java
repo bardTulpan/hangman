@@ -76,7 +76,7 @@ public class Hangman {
                     "========="
     };
 
-    public String randomWord = "";
+    public String randomWord;
 
     public Hangman() {
         randomWord = getRandomWord();
@@ -140,7 +140,7 @@ public class Hangman {
         try {
             List<String> lines = Files.readAllLines(Paths.get("src/main/resources/words.txt"));
             int randomNumber = new Random().nextInt(LENGTH_OF_LISTS_OF_WORDS);
-            return lines.get(randomNumber);
+            return lines.get(randomNumber).toLowerCase();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -151,5 +151,15 @@ public class Hangman {
     public boolean isBukvaExists(String theChar) {
         if (randomWord.contains(theChar) || randomWord.contains(theChar.toUpperCase(Locale.ROOT))) return true;
         return false;
+    }
+
+    public boolean isWordKnown() {
+        for (char letter : randomWord.toCharArray()) {
+            String letterStr = String.valueOf(letter);
+            if (!listOfCorrectWords.contains(letterStr)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
