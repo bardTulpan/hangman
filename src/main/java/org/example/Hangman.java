@@ -79,31 +79,31 @@ public class Hangman {
     public String randomWord;
 
     public Hangman() {
-        randomWord = getRandomWord();
+        randomWord = WordWorker.getRandomWord();
     }
 
     public void showHangman() {
         if (this.counter == 6) {
-            System.out.println(HANGMAN_STAGES[1]);
+            System.out.println(HANGMAN_STAGES[0]);
             System.out.println("Все попытки на месте)");
         }
         if (this.counter == 5) {
-            System.out.println(HANGMAN_STAGES[2]);
+            System.out.println(HANGMAN_STAGES[1]);
             System.out.println("Осталось 5 попыток");
         } else if(this.counter == 4) {
-            System.out.println(HANGMAN_STAGES[3]);
+            System.out.println(HANGMAN_STAGES[2]);
             System.out.println("Осталось 4 попытки");
         } else if(this.counter == 3) {
-            System.out.println(HANGMAN_STAGES[4]);
+            System.out.println(HANGMAN_STAGES[3]);
             System.out.println("Осталось 3 попытки");
         } else if(this.counter == 2) {
-            System.out.println(HANGMAN_STAGES[5]);
+            System.out.println(HANGMAN_STAGES[4]);
             System.out.println("Осталось 2 попытки");
         } else if(this.counter == 1) {
-            System.out.println(HANGMAN_STAGES[6]);
+            System.out.println(HANGMAN_STAGES[5]);
             System.out.println("Осталось 1 попытки");
         } else if(this.counter == 0) {
-            System.out.println(HANGMAN_STAGES[7]);
+            System.out.println(HANGMAN_STAGES[6]);
             System.out.println("Осталось 0 попыток");
         }
 
@@ -134,19 +134,7 @@ public class Hangman {
 
     }
 
-    //сделать отдельный класс
-    public String getRandomWord() {
-        final int LENGTH_OF_LISTS_OF_WORDS = 196;
-        try {
-            List<String> lines = Files.readAllLines(Paths.get("src/main/resources/words.txt"));
-            int randomNumber = new Random().nextInt(LENGTH_OF_LISTS_OF_WORDS);
-            return lines.get(randomNumber).toLowerCase();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "ERROR";
-    }
 
     public boolean isBukvaExists(String theChar) {
         if (randomWord.contains(theChar) || randomWord.contains(theChar.toUpperCase(Locale.ROOT))) return true;
