@@ -17,4 +17,16 @@ public class WordWorker {
         }
         return "ERROR";
     }
+    //изменить только на русские буквы
+    public boolean isValidWord(String word) {
+        return word != null && !word.trim().isEmpty() && word.matches("[а-яёa-z]+");
+    }
 }
+
+//сделать валидацию
+//изменить архитектуру
+//показывать nangman с самого начала
+//getterы и setterы
+//написать в час с проблемой архитекруры
+//изменить название переменных
+//декомпозиция 3 проекта
